@@ -1,0 +1,22 @@
+# render.yaml — Render.com deployment config
+# مستندات: https://render.com/docs/render-yaml
+
+services:
+  - type: web
+    name: psc-ai-agent-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: AI_API_KEY
+        sync: false          # در داشبورد Render وارد می‌کنید
+      - key: AI_API_URL
+        value: https://openrouter.ai/api/v1/chat/completions
+      - key: AI_MODEL
+        value: meta-llama/llama-3.1-8b-instruct:free
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
